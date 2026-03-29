@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Web App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; transition: 0.5s; }
+        
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* The Main Vibe Card */
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        /* --- VIBE STYLES (THE MAGIC TOUCH) --- */
+        .cold { background: linear-gradient(180deg, #ffffff 0%, #d1e9ff 100%); border-bottom: 8px solid #3498db; }
+        .normal { background: linear-gradient(180deg, #ffffff 0%, #e2f9e1 100%); border-bottom: 8px solid #2ecc71; }
+        .hot { background: linear-gradient(180deg, #ffffff 0%, #ffe9d1 100%); border-bottom: 8px solid #e67e22; }
+
+        input {
+            padding: 12px;
+            width: 70%;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            outline: none;
+        }
+        button {
+            padding: 12px 18px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .temp-val { font-size: 55px; font-weight: 600; margin: 10px 0; color: #2c3e50; }
+        
+        .box-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            background: rgba(255,255,255,0.5);
+            padding: 15px;
+            border-radius: 15px;
+        }
+        .box-container p { margin: 0; font-size: 12px; color: #777; }
+    </style>
+</head>
+<body>
+
+    <div class="card {{ vibe }}">
+        <h2 style="margin-bottom: 5px;">Weather Web App </h2>
+        <p style="font-size: 13px; color: #888; margin-bottom: 25px;">Check Real-time Weather</p>
+
+        <form method="POST">
+            <input type="text" name="city" placeholder="Enter city name..." required>
+            <button type="submit">Go</button>
+        </form>
+
+        {% if weather %}
+            {% if weather.error %}
+                <p style="color: #e74c3c; margin-top: 20px;">{{ weather.error }}</p>
+            {% else %}
+                <div style="margin-top: 30px;">
+                    <h3 style="text-transform: uppercase; letter-spacing: 2px;">{{ city }}</h3>
+                    <img src="http://openweathermap.org/img/wn/{{ weather.weather[0].icon }}@2x.png" alt="icon">
+                    <div class="temp-val">{{ weather.main.temp|round }}°C</div>
+                    <p style="text-transform: capitalize; font-weight: 600;">{{ weather.weather[0].description }}</p>
+
+                    <div class="box-container">
+                        <div>
+                            <p>HUMIDITY</p>
+                            <b>{{ weather.main.humidity }}%</b>
+                        </div>
+                        <div>
+                            <p>FEELS LIKE</p>
+                            <b>{{ weather.main.feels_like|round }}°C</b>
+                        </div>
+                        <div>
+                            <p>WIND</p>
+                            <b>{{ weather.wind.speed }} m/s</b>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+
+</body>
+</html>
